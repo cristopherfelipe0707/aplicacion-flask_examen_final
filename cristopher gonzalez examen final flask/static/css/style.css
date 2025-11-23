@@ -1,0 +1,236 @@
+/*  Proyecto Flask - Compras y Login */
+
+body {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #d4d4d4;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+}
+
+h2 {
+    color: #007acc;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}
+
+h3 {
+    color: #007acc;
+    margin-bottom: 15px;
+}
+
+/* Botones */
+button {
+    background-color: #007acc;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #005a9e;
+}
+
+/* Formularios */
+form {
+    background-color: #2d2d30;
+    padding: 30px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d4d4d4;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #3e3e42;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+    border-color: #007acc;
+    outline: none;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+/* Menú principal */
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 50px 0;
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.menu-button {
+    background-color: #007acc;
+    color: white;
+    padding: 20px 40px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-align: center;
+    min-width: 200px;
+}
+
+.menu-button:hover {
+    background-color: #005a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 122, 204, 0.3);
+}
+
+/* Resultados */
+.resultado {
+    background-color: #2d2d30;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid #007acc;
+}
+
+.resultado p {
+    margin: 8px 0;
+    color: #d4d4d4;
+}
+
+.resultado strong {
+    color: #007acc;
+}
+
+.mensaje-exito {
+    background-color: #1e472b;
+    border-left-color: #4caf50;
+    color: #4caf50;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+.mensaje-error {
+    background-color: #4a1e1e;
+    border-left-color: #f44336;
+    color: #f44336;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+/* Tabla para mostrar datos */
+.table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #2d2d30;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #3e3e42;
+}
+
+th {
+    background-color: #007acc;
+    color: white;
+    font-weight: bold;
+}
+
+td {
+    color: #d4d4d4;
+}
+
+tr:hover {
+    background-color: #37373d;
+}
+
+/* Enlaces */
+a {
+    color: #007acc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid #3e3e42;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .menu-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button, .menu-button {
+        width: 100%;
+        max-width: 300px;
+    }
+}

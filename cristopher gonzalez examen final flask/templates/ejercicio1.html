@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Compras</h1>
+        <h2>Ejercicio 1</h2>
+        
+        {% if nombre %}
+            <!-- Mostrar resultados -->
+            <div class="resultado">
+                <h3>Resultados del Pedido</h3>
+                <p><strong>Cliente:</strong> {{ nombre }}</p>
+                <p><strong>Edad:</strong> {{ edad }} años</p>
+                <p><strong>Cantidad de tarros:</strong> {{ cantidad_tarros }}</p>
+                <p><strong>Precio por tarro:</strong> ${{ "{:,}".format(precio_por_tarro).replace(",", ".") }}</p>
+                <hr>
+                <p><strong>Total sin descuento:</strong> ${{ "{:,}".format(total_sin_descuento).replace(",", ".") }}</p>
+                {% if descuento_porcentaje > 0 %}
+                    <p><strong>Descuento aplicado ({{ descuento_porcentaje }}%):</strong> -${{ "{:,}".format((total_sin_descuento * descuento_porcentaje / 100)).replace(",", ".") }}</p>
+                {% else %}
+                    <p><strong>Descuento aplicado:</strong> Sin descuento (menor de 18 años)</p>
+                {% endif %}
+                <p><strong>Total a pagar:</strong> ${{ "{:,}".format(total_con_descuento).replace(",", ".") }}</p>
+            </div>
+            <a href="{{ url_for('ejercicio1') }}">← Volver al formulario</a>
+            <a href="{{ url_for('home') }}" style="margin-left: 20px;">← Volver al menú</a>
+        {% else %}
+            <!-- Mostrar formulario -->
+            <form method="POST" action="{{ url_for('ejercicio1') }}">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+                
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" name="edad" min="1" max="120" required>
+                
+                <label for="cantidad_tarros">Cantidad de tarros de pintura:</label>
+                <input type="number" id="cantidad_tarros" name="cantidad_tarros" min="1" required>
+                
+                <button type="submit">Calcular Total</button>
+            </form>
+            
+            <div class="resultado">
+                <h3>Información del Producto</h3>
+                <p><strong>Precio por tarro:</strong> $9.000</p>
+                <p><strong>Descuentos por edad:</strong></p>
+                <ul>
+                    <li>18 a 30 años: 15% de descuento</li>
+                    <li>Mayor a 30 años: 25% de descuento</li>
+                    <li>Menor a 18 años: Sin descuento</li>
+                </ul>
+            </div>
+            
+            <a href="{{ url_for('home') }}">← Volver al menú</a>
+        {% endif %}
+        
+        <div class="footer">
+            <p>Cristopher Gonzalez</p>
+        </div>
+    </div>
+</body>
+</html>
